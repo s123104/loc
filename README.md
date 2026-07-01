@@ -1,10 +1,19 @@
 # LOC — Life Organized Closer
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+<div align="center">
+
+[![License: MIT](https://img.shields.io/github/license/s123104/loc?style=flat-square)](LICENSE)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+
+**極簡生活整理 PWA** — 習慣追蹤、目標規劃、符文趨勢與每日語錄
+
+<br />
+
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fs123104%2Floc)
 
-極簡生活整理 PWA：習慣追蹤、目標規劃、符文趨勢與每日語錄。資料以瀏覽器 `localStorage` 持久化（依使用者 email 命名空間隔離）。
+</div>
+
+資料以瀏覽器 `localStorage` 持久化（依使用者 email 命名空間隔離）。
 
 > 登入／註冊為 MVP 演示（本地驗證，無後端 API）。正式版需實作身份驗證 API、密碼雜湊與 Session／JWT。
 
@@ -26,7 +35,7 @@
 
 ### 方式一：一鍵部署（推薦）
 
-1. 點擊上方 **Deploy with Vercel** 按鈕
+1. 點擊 README 頂部 **Deploy with Vercel** 按鈕
 2. 使用 GitHub 登入並授權 Vercel 存取 `s123104/loc`
 3. 確認設定後按 **Deploy**（無需額外環境變數）
 
