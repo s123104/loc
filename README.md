@@ -2,6 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-green.svg)](https://nodejs.org/)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fs123104%2Floc)
 
 極簡生活整理 PWA：習慣追蹤、目標規劃、符文趨勢與每日語錄。資料以瀏覽器 `localStorage` 持久化（依使用者 email 命名空間隔離）。
 
@@ -19,7 +20,53 @@
 
 - Node.js 18+
 
-## 快速開始
+## 部署至 Vercel
+
+本專案為 **Vite 靜態 SPA + PWA**，無需 Express 後端即可在 Vercel 上運行。根目錄已包含 `vercel.json`（SPA 路由、PWA 快取標頭）。
+
+### 方式一：一鍵部署（推薦）
+
+1. 點擊上方 **Deploy with Vercel** 按鈕
+2. 使用 GitHub 登入並授權 Vercel 存取 `s123104/loc`
+3. 確認設定後按 **Deploy**（無需額外環境變數）
+
+部署完成後 Vercel 會提供 `*.vercel.app` 網址，並自動提供 **HTTPS**（PWA 安裝必要條件）。
+
+### 方式二：從 Dashboard 匯入
+
+1. 前往 [vercel.com/new](https://vercel.com/new)
+2. 選 **Import Git Repository** → 選 `s123104/loc`
+3. Vercel 會自動偵測為 **Vite** 專案，使用以下設定：
+
+| 設定 | 值 |
+|------|-----|
+| Framework Preset | Vite |
+| Build Command | `vite build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
+
+4. 按 **Deploy**，約 1–2 分鐘後即可上線
+
+### 後續更新
+
+推送到 `main` 分支後，Vercel 會自動重新部署：
+
+```bash
+git push origin main
+```
+
+### Vercel CLI（選用）
+
+```bash
+npm i -g vercel
+cd loc
+vercel          # 首次部署（連結 GitHub repo）
+vercel --prod   # 部署至 production
+```
+
+> **自架伺服器**：若需使用 Express 本機／區網伺服器，請執行 `npm run build:all && npm start`（見下方指令表）。
+
+## 快速開始（本地開發）
 
 ```bash
 git clone https://github.com/s123104/loc.git
@@ -40,9 +87,10 @@ Network: http://192.168.x.x:3000  ← 手機同 Wi‑Fi 測試
 | 指令 | 說明 |
 |------|------|
 | `npm run dev` | 開發模式（Express + Vite + PWA），監聽 `0.0.0.0` |
-| `npm run build` | 建置前端與 production server |
-| `npm start` | 執行 production build（需先 `build`） |
-| `npm run preview` | 建置後以 production 模式預覽 |
+| `npm run build` | 建置前端靜態資源（Vercel 使用此指令） |
+| `npm run build:all` | 建置前端 + Express production server |
+| `npm start` | 執行 Express server（需先 `build:all`） |
+| `npm run preview` | 建置後以 Express production 模式預覽 |
 | `npm run clean` | 清除 `dist/` 與 `dev-dist/` |
 | `npm run lint` | TypeScript 型別檢查 |
 
@@ -53,12 +101,11 @@ Network: http://192.168.x.x:3000  ← 手機同 Wi‑Fi 測試
 3. 開發模式已啟用 PWA service worker（`devOptions.enabled`）
 4. iOS Safari：分享 →「加入主畫面」；Android Chrome：選單 →「安裝應用程式」
 
+> **Vercel 部署後**：直接使用 HTTPS 網址，手機可正常「加入主畫面」，無需區網設定。
+
 ### HTTPS 與 Service Worker
 
-行動裝置上 **Service Worker 與 PWA 安裝通常需要 HTTPS**（`localhost` 除外）。若僅以 HTTP 區域 IP 存取，部分瀏覽器可能無法註冊 SW 或無法「加入主畫面」。開發時可：
-
-- 使用 `localhost` 隧道（如 ngrok、Cloudflare Tunnel）取得 HTTPS URL
-- 或在受信任環境使用自簽憑證反向代理
+行動裝置上 **Service Worker 與 PWA 安裝通常需要 HTTPS**（`localhost` 除外）。Vercel 部署自動提供 HTTPS。本地開發若需 HTTPS，可使用 ngrok 或 Cloudflare Tunnel。
 
 ### WSL2 連線提示
 
@@ -81,23 +128,26 @@ netsh interface portproxy add v4tov4 listenaddress=0.0.0.0 listenport=3000 conne
 - 圖示：`public/icons/icon.svg`、`icon-192.png`、`icon-512.png`、`apple-touch-icon.png`
 - 離線快取：JS / CSS / HTML / 靜態資源
 - 更新策略：`autoUpdate`（新版本背景更新）
-- Production：`sw.js` 與 `manifest.webmanifest` 回應 `Cache-Control: no-cache`
+- Vercel：`vercel.json` 設定 `sw.js` / `manifest.webmanifest` 不快取，確保 PWA 更新
 
 ## 環境變數
 
 | 變數 | 預設 | 說明 |
 |------|------|------|
-| `PORT` | `3000` | HTTP 埠 |
+| `PORT` | `3000` | 本地 Express HTTP 埠 |
 | `LAN_IP` | — | 覆寫終端機顯示的區域網路 IP |
-| `NODE_ENV` | — | 設為 `production` 時改為靜態檔服務 |
+| `NODE_ENV` | — | 設為 `production` 時 Express 改為靜態檔服務 |
+
+Vercel 部署無需設定環境變數。
 
 ## 專案結構
 
 ```text
 loc/
 ├── public/icons/       PWA 圖示
-├── server/             LAN 位址偵測
-├── server.ts           Express + Vite middleware
+├── server/             LAN 位址偵測（本地 dev 用）
+├── server.ts           Express + Vite middleware（本地 dev / 自架用）
+├── vercel.json         Vercel 部署設定（SPA + PWA headers）
 ├── src/
 │   ├── components/     UI 元件（含 auth/ 登入流程）
 │   ├── hooks/          useUserLocalStorage、useClickOutside
