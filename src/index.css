@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-zen-beige: #F2EEE6;
+  --color-zen-circle: #EBE4D8;
+  --color-zen-dark: #3D4436;
+  --color-zen-text: #4A4A4A;
+  --font-sans: "Inter", "system-ui", "-apple-system", "sans-serif";
+}
+
+@layer utilities {
+  .circle-pattern {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #EBE4D8;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.7; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+/* Custom scrollbar for minimalist clean view */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EBE4D8;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3D4436;
+}
